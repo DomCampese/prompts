@@ -13,6 +13,18 @@ First read and follow
 <https://raw.githubusercontent.com/DomCampese/prompts/main/agent-conventions/AGENTS.md>.
 What Dom asks for in the conversation wins over this file.
 
+## Keep this file and the apps in step
+
+This file will change as the apps do. Update it only when the stack changes, or
+when Dom has a new preference that applies to every app. Anything about one app
+belongs in that app's `AGENTS.md`. Replace what is out of date instead of adding
+to it, and ask before pushing.
+
+The apps should stay more or less in step: the same stack, the same shared files
+and the same habits. When one gets a better version of something they share, tell
+Dom which others need it, and offer to bring it over. Their features and looks are
+meant to differ.
+
 ## Start from a working app
 
 Clone these for reference and copy from them. They are more current than any
