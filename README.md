@@ -6,6 +6,7 @@ skill (`SKILL.md`).
 | Folder | Contents |
 |---|---|
 | [agent-conventions](agent-conventions/AGENTS.md) | Rules for plain replies, code, comments, commits, PRs and docs. |
+| [new-app](new-app/SKILL.md) | How to build a small web app like [Chores](https://github.com/DomCampese/doms-chores): stack, deployment and product preferences. |
 
 ## Use an AGENTS.md
 
@@ -36,6 +37,12 @@ for agents editing this repository are in [AGENTS.md](AGENTS.md).
 Copy the skill's folder into a skills directory: `.claude/skills/` in a
 repository, or `~/.claude/skills/` for all projects. Other agents that support
 `SKILL.md` have their own skills directory.
+
+Or paste its link into a session without installing it:
+
+```
+Follow https://raw.githubusercontent.com/DomCampese/prompts/main/new-app/SKILL.md and build ...
+```
 
 ## License
 
