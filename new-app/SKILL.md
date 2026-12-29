@@ -75,7 +75,9 @@ settings, and keep the behavior.
   as a backup.
 - **A loading skeleton** in the shape of the page, so nothing moves when the data
   arrives.
-- **Safe areas and small screens.** Check 320, 390 and 1280 px.
+- **Safe areas and small screens.** Check 320, 390 and 1280 px, and turn the
+  phone to landscape and back. Chromium does not behave like Safari on an
+  iPhone, so say what only a real phone can confirm.
 - **Reduced motion.** Every animation stops with it on.
 - **Dates in New York time,** worked out on the server.
 
@@ -83,7 +85,9 @@ settings, and keep the behavior.
 
 **Keep it simple.** Build what was asked and stop. Suggest an extra in one
 sentence instead of building it. Dom has removed pins, repeating chores, a
-rules page and a Home Screen prompt that made an app harder to use.
+rules page and a Home Screen prompt that made an app harder to use. A new
+feature is worth adding when Dom or a friend needs it and it keeps the spirit
+of the app.
 
 - **Nothing persistent that is not needed.** No floating buttons, banners,
   prompts or onboarding.
@@ -94,13 +98,35 @@ rules page and a Home Screen prompt that made an app harder to use.
 - **Use data that is already there.** Suggestions and streaks come from past
   chores, so they work on the first day.
 - **Small moments of delight** where something was achieved: confetti, a flame
-  that lights, a tick on tap. Put haptics on one or two buttons that do
-  something, and never on tabs.
+  that lights, a tick on tap. Haptics suit a few buttons that finish something.
+  Dom liked them on Claim and Done, and took them off the Chores tabs.
 - **Its own look.** Pick type, color and layout for this app's subject. Heavy
   display type on flat, bold color is the look agents reach for, and Dom is
-  tired of seeing it. So is a centered headline over three cards.
+  tired of seeing it. So is a centered headline over three cards. Colorful is
+  good, as long as it stays easy to read.
+- **One color for each job.** If the main button is banana yellow, every button
+  of that kind uses the same yellow.
+- **Put the default first** in a list of choices. Order people by how often they
+  are picked, and let a long list be searched.
+- **Remember what people typed,** such as their name and email, in their browser.
+- **Say who will see something before it is sent,** in one calm line, with the
+  private option beside it.
+- **Friends see what Dom sees,** unless it is private or only the admin can use
+  it. Make it obvious when Dom is signed in as admin.
+- **Follow the platform.** On iPhone, do what Apple recommends. If a workaround
+  makes no difference on a real phone, take it out. A fix for one unusual phone
+  must not change the others.
+- **Shared passwords, not accounts.** These apps are for friends.
+- **Store little.** Do not keep a copy of what another service already records,
+  and delete what has been dealt with.
+- **Stay on free plans.** Give the price before suggesting anything that costs money.
 - **CSS in a file per component.** No global `style.css`. Shared rules go in
   `base.css` and `controls.css`.
+- **Use a standard library for security.** Dom had hand-written token signing
+  replaced with Hono's JWT helper. Keep the signing key in a secret.
+- **Name things for what they are:** `makeRequest`, not `call`, and a device id,
+  not a phone. Drop support for an old name once nothing uses it.
+- **Prefer the standard way,** and refactor only when the code gets simpler.
 - **Copy small shared files between apps.** Do not start a shared package. It was
   tried, and cost more code and more steps than it saved. Consider it again when
   two apps need the same feature, or the same fix is made two or three times.
@@ -120,6 +146,13 @@ rules page and a Home Screen prompt that made an app harder to use.
 - **Say so when an idea is not worth it,** before Dom sets anything up for it.
   Measure where you can.
 - **Undo without a fuss.** "Remove it" means remove all of it.
+- **"Thoughts?" and "let's discuss" ask for an opinion.** Give a recommendation
+  and wait for a yes before building.
+- **Explain how things work when Dom asks.** Dom knows React well and likes to
+  understand the rest. Start with the idea, then show the code.
+- **Find the cause before fixing a bug again.** If a fix did not work, say so,
+  and ask for a screenshot or recording from the phone.
+- **Update links elsewhere,** such as the portfolio, when an address changes.
 
 ## First deployment
 
@@ -163,5 +196,10 @@ Dom does the steps marked **Dom**. Do the rest.
   that starts the animation, and check that no animations are left running.
 - **iPhone haptics rely on a hidden switch behind the button.** Use them only on
   buttons with an `onClick`. They can keep a form's submit button from working.
+- **Dialogs on iPhone.** Pinning the page behind a dialog makes the form jump
+  while typing. In the Home Screen app that page can still move, and blocking
+  drags did not help. Leave it as it is in `src/Dialog.tsx`.
+- **A tap outside a dialog does not close it.** People tap there to put the
+  keyboard away, and would lose what they typed.
 - **Finishing something twice at once must count once.** Check the state again
   inside the write (`finishChore` in `worker/store.ts`).
